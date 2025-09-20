@@ -8,5 +8,8 @@
       "semicolons": "asNeeded",
       "trailingCommas": "none"
     }
+  },
+  "files": {
+    "includes": ["!src/db/seed.ts"]
   }
 }
