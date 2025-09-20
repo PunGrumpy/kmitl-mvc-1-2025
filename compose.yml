@@ -1,0 +1,23 @@
+name: kmitl-mvc
+
+services:
+  postgres:
+    image: postgres
+    container_name: kmitl-mvc-postgres
+    environment:
+      POSTGRES_DB: kmitl-mvc
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+    ports:
+      - '5432:5432'
+    volumes:
+      - kmitl-mvc_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U postgres']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  kmitl-mvc_postgres_data:
